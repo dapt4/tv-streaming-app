@@ -1,0 +1,54 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.confirm-delete {
+  text-align: center;
+  @include flex(column, center, flex-start, 0.75rem);
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba($accent-danger, 0.1);
+    border: 2px solid rgba($accent-danger, 0.2);
+    @include flex(row, center, center);
+    margin: 0 auto 0.5rem;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      color: $accent-danger;
+    }
+  }
+
+  &__text {
+    font-size: 1rem;
+    color: $text-primary;
+    font-weight: 500;
+
+    strong { color: $accent-primary; }
+  }
+
+  &__subtitle {
+    font-size: 0.85rem;
+    color: $text-secondary;
+    font-style: italic;
+    max-width: 320px;
+    @include truncate(2);
+    text-transform: capitalize;
+  }
+
+  &__warning {
+    font-size: 0.78rem;
+    color: $text-muted;
+    margin-bottom: 0.5rem;
+  }
+
+  &__actions {
+    @include flex(row, center, center, 0.75rem);
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid $border-color;
+    margin-top: 0.5rem;
+  }
+}

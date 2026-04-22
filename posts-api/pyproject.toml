@@ -1,0 +1,31 @@
+[project]
+name = "posts-api"
+version = "0.1.0"
+description = "Flask API for posts CRUD"
+authors = [
+    {name = "dapt4"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "flask (>=3.1.3,<4.0.0) ; python_version >= \"3.12\" and python_version < \"4.0\"",
+    "flask-cors (>=6.0.2,<7.0.0) ; python_version >= \"3.12\" and python_version < \"4.0\"",
+    "psycopg2-binary (>=2.9.11,<3.0.0) ; python_version >= \"3.12\" and python_version < \"4.0\"",
+    "pyjwt (>=2.12.1,<3.0.0)",
+    "bcrypt (>=5.0.0,<6.0.0)",
+    "flask-sqlalchemy (>=3.1.1,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+python_files = ["*_testing.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.3,<10.0.0)"
+]

@@ -1,0 +1,75 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  @include flex(row, center, center);
+  animation: overlay-in $transition-base forwards;
+}
+
+.modal {
+  @include glass($bg-secondary);
+  background: $bg-secondary;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-modal;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modal-in $transition-base forwards;
+
+  &--sm { max-width: 400px; }
+  &--md { max-width: 560px; }
+  &--lg { max-width: 720px; }
+
+  &__header {
+    @include flex(row, center, space-between);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid $border-color;
+    position: sticky;
+    top: 0;
+    background: $bg-secondary;
+    z-index: 1;
+  }
+
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $text-primary;
+    letter-spacing: -0.01em;
+  }
+
+  &__close {
+    @include button-reset;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    @include flex(row, center, center);
+    color: $text-muted;
+    transition: background $transition-fast, color $transition-fast;
+
+    svg { width: 16px; height: 16px; }
+
+    &:hover {
+      background: rgba($accent-danger, 0.15);
+      color: $accent-danger;
+    }
+  }
+
+  &__body {
+    padding: 2rem;
+  }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

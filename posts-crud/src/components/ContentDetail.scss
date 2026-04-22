@@ -1,0 +1,164 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.content-detail {
+  @include flex(row, flex-start, flex-start, 28px);
+
+  @include responsive(sm) {
+    flex-direction: column;
+  }
+
+  &__poster {
+    flex-shrink: 0;
+    width: 180px;
+    border-radius: $radius-md;
+    overflow: hidden;
+    box-shadow: $shadow-card;
+
+    @include responsive(sm) { width: 100%; max-width: 200px; }
+
+    img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    @include flex(column, flex-start, flex-start, 14px);
+  }
+
+  &__meta {
+    @include flex(row, center, flex-start, 10px);
+    flex-wrap: wrap;
+  }
+
+  &__fav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 160ms ease;
+
+    svg { width: 15px; height: 15px; }
+
+    &:hover {
+      border-color: rgba(229, 9, 20, 0.6);
+      color: #fff;
+    }
+
+    &--on {
+      color: #e50914;
+      border-color: rgba(229, 9, 20, 0.7);
+      background: rgba(229, 9, 20, 0.12);
+    }
+  }
+
+  &__badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    color: #fff;
+
+    &--movie { background: $badge-movie; }
+    &--series { background: $badge-series; }
+  }
+
+  &__year {
+    font-size: 13px;
+    color: $text-muted;
+    font-weight: 500;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  &__synopsis {
+    font-size: 14px;
+    color: $text-secondary;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  &__seasons {
+    width: 100%;
+    border-top: 1px solid $border-color;
+    padding-top: 14px;
+  }
+
+  &__seasons-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $text-secondary;
+    margin-bottom: 10px;
+    @include flex(row, center, flex-start, 8px);
+  }
+
+  &__seasons-count {
+    background: $bg-input;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+
+  &__seasons-list {
+    @include flex(column, stretch, flex-start, 6px);
+  }
+
+  &__actions {
+    @include flex(row, center, flex-start, 10px);
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid $border-color;
+    width: 100%;
+  }
+}
+
+.season-row {
+  @include flex(row, center, flex-start, 12px);
+  background: $bg-input;
+  border-radius: $radius-sm;
+  padding: 8px 12px;
+
+  &__number {
+    font-size: 11px;
+    font-weight: 700;
+    color: $accent-secondary;
+    width: 26px;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    flex: 1;
+    font-size: 13px;
+    color: $text-primary;
+    @include truncate(1);
+  }
+
+  &__episodes {
+    font-size: 12px;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+}

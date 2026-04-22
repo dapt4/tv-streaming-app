@@ -1,0 +1,45 @@
+// Colors — ShowMe dark streaming theme
+$bg-primary: #141414;
+$bg-secondary: #1f1f1f;
+$bg-card: #1f1f1f;
+$bg-card-hover: #2a2a2a;
+$bg-input: #2a2a2a;
+$bg-header: rgba(20, 20, 20, 0.95);
+
+$accent-primary: #e50914;
+$accent-primary-hover: #f40612;
+$accent-secondary: #e87c03;
+$accent-danger: #e50914;
+$accent-success: #46d369;
+$accent-warning: #e87c03;
+
+$text-primary: #ffffff;
+$text-secondary: #b3b3b3;
+$text-muted: #6b6b6b;
+
+$border-color: #2a2a2a;
+$border-focus: #e50914;
+
+// Type badge colors
+$badge-movie: #0071eb;
+$badge-series: #e87c03;
+
+// Typography
+$font-family: 'Netflix Sans', 'Inter', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+// Spacing
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 10px;
+$radius-xl: 16px;
+
+// Shadows
+$shadow-card: 0 4px 24px rgba(0, 0, 0, 0.6);
+$shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85);
+$shadow-glow: 0 0 20px rgba(229, 9, 20, 0.25);
+
+// Transitions
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;
+$transition-slow: 0.4s ease;

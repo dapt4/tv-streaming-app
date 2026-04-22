@@ -1,0 +1,111 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.content-form {
+  @include flex(column, stretch, flex-start, 16px);
+}
+
+.cf-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.cf-field {
+  @include flex(column, stretch, flex-start, 0);
+
+  &--sm { flex: 0 0 80px; }
+  &--grow { flex: 1; }
+
+  &--error {
+    .cf-input, .cf-textarea, .cf-select {
+      border-color: $accent-danger;
+    }
+  }
+}
+
+.cf-input, .cf-textarea, .cf-select {
+  background: $bg-input;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-family: $font-family;
+  font-size: 14px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color $transition-fast;
+  width: 100%;
+
+  &::placeholder { color: $text-muted; }
+  &:focus { border-color: $border-focus; }
+  &:disabled { opacity: 0.5; }
+
+  option { background: $bg-secondary; }
+}
+
+.cf-textarea { resize: vertical; min-height: 90px; }
+
+.cf-row {
+  @include flex(row, flex-start, flex-start, 12px);
+}
+
+.cf-error {
+  font-size: 12px;
+  color: $accent-danger;
+  margin-top: 4px;
+}
+
+.cf-seasons {
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 14px;
+
+  &__header {
+    @include flex(row, center, space-between);
+    margin-bottom: 12px;
+  }
+
+  &__add {
+    font-size: 12px;
+    padding: 5px 10px;
+    gap: 4px;
+    svg { width: 13px; height: 13px; }
+  }
+
+  &__list {
+    @include flex(column, stretch, flex-start, 8px);
+  }
+}
+
+.cf-season-row {
+  @include flex(row, flex-end, flex-start, 8px);
+  background: $bg-primary;
+  padding: 10px;
+  border-radius: $radius-sm;
+
+  &__remove {
+    @include button-reset;
+    width: 30px;
+    height: 30px;
+    @include flex(row, center, center);
+    color: $text-muted;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+    flex-shrink: 0;
+    margin-bottom: 1px;
+
+    svg { width: 14px; height: 14px; }
+
+    &:hover { color: $accent-danger; background: rgba(229, 9, 20, 0.1); }
+  }
+}
+
+.cf-actions {
+  @include flex(row, center, flex-end, 10px);
+  padding-top: 4px;
+  border-top: 1px solid $border-color;
+}

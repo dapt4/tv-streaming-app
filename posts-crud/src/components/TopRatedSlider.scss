@@ -1,0 +1,221 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.top-slider {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 42vw, 420px);
+  border-radius: $radius-md;
+  overflow: hidden;
+  margin-bottom: 32px;
+  background: $bg-card;
+
+  @include responsive(sm) {
+    height: 260px;
+    border-radius: $radius-sm;
+    margin-bottom: 20px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(2px) brightness(0.7);
+    transform: scale(1.05);
+    transition: background-image 600ms ease-in-out;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+
+    @include responsive(sm) {
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.7) 55%,
+        rgba(0, 0, 0, 0.9) 100%
+      );
+    }
+  }
+
+  &__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 4vw, 56px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 80px);
+    max-width: 55%;
+    color: #fff;
+
+    @include responsive(md) {
+      max-width: 75%;
+    }
+
+    @include responsive(sm) {
+      max-width: 100%;
+      justify-content: flex-end;
+      padding: 16px 18px 40px;
+    }
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+
+    @include responsive(sm) {
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+  }
+
+  &__rank {
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 800;
+    color: #e50914;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+
+  &__label {
+    font-size: clamp(10px, 1vw, 12px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__title {
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    letter-spacing: -0.5px;
+    @include truncate(2);
+
+    &--short  { font-size: clamp(22px, 4vw,   48px); }
+    &--medium { font-size: clamp(20px, 3.2vw, 38px); }
+    &--long   { font-size: clamp(18px, 2.6vw, 30px); }
+
+    @include responsive(sm) {
+      margin-bottom: 10px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: clamp(14px, 2vw, 28px);
+    font-size: clamp(12px, 1.1vw, 14px);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  &__dot-sep {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 10px;
+  }
+
+  &__year,
+  &__type {
+    font-weight: 500;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    @include responsive(sm) {
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+  }
+
+  &__fav {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: color 160ms ease, transform 160ms ease;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+    }
+
+    &:hover { transform: scale(1.12); }
+    &--on { color: #e50914; }
+
+    @include responsive(sm) {
+      width: 36px;
+      height: 36px;
+      svg { width: 20px; height: 20px; }
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+
+    @include responsive(sm) {
+      bottom: 12px;
+      gap: 8px;
+    }
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+
+    @include responsive(sm) {
+      width: 8px;
+      height: 8px;
+    }
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(229, 9, 20, 0.4);
+    cursor: pointer;
+    transition: all 200ms ease;
+
+    &:hover {
+      background: rgba(229, 9, 20, 0.7);
+    }
+
+    &--active {
+      background: #e50914;
+      transform: scale(1.25);
+    }
+  }
+}

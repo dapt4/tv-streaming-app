@@ -1,0 +1,12 @@
+# Claude local settings
+.claude/settings.local.json
+
+# Test credentials
+users.txt
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?

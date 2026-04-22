@@ -1,0 +1,168 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.subscribe-screen {
+  min-height: 100vh;
+  @include flex(column, center, center);
+  background: $bg-primary;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(229, 9, 20, 0.1) 0%, transparent 55%);
+  padding: 32px 24px;
+}
+
+.subscribe-card {
+  width: 100%;
+  max-width: 460px;
+  background: $bg-secondary;
+  border-radius: $radius-lg;
+  padding: 40px 36px;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-modal;
+
+  &__brand {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  &__logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: $accent-primary;
+  }
+
+  &__welcome {
+    text-align: center;
+    margin-bottom: 28px;
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: $text-secondary;
+      font-size: 14px;
+    }
+  }
+}
+
+.subscribe-plan {
+  background: $bg-input;
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  border-radius: $radius-md;
+  padding: 20px;
+  margin-bottom: 28px;
+  text-align: center;
+
+  &__badge {
+    display: inline-block;
+    background: $accent-primary;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  &__price {
+    font-size: 32px;
+    font-weight: 800;
+    color: $text-primary;
+    margin-bottom: 14px;
+
+    span {
+      font-size: 15px;
+      font-weight: 400;
+      color: $text-secondary;
+    }
+  }
+
+  &__features {
+    list-style: none;
+    @include flex(column, flex-start, flex-start, 6px);
+    text-align: left;
+
+    li {
+      font-size: 13px;
+      color: $text-secondary;
+      padding-left: 18px;
+      position: relative;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $accent-success;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.subscribe-form {
+  @include flex(column, stretch, flex-start, 16px);
+}
+
+.subscribe-field {
+  @include flex(column, stretch, flex-start, 6px);
+  font-size: 13px;
+  font-weight: 500;
+  color: $text-secondary;
+
+  input {
+    background: $bg-input;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-primary;
+    font-family: $font-family;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color $transition-fast;
+    width: 100%;
+
+    &::placeholder { color: $text-muted; }
+    &:focus { border-color: $border-focus; box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.15); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    // Hide number input spinners
+    &[type='number'] {
+      -moz-appearance: textfield;
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button { -webkit-appearance: none; }
+    }
+  }
+
+  &__hint {
+    font-size: 11px;
+    color: $text-muted;
+    margin-top: 2px;
+  }
+}
+
+.subscribe-error {
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  border-radius: $radius-md;
+  color: #ff6b6b;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+
+.subscribe-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 13px;
+  font-size: 15px;
+  margin-top: 4px;
+}
